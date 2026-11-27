@@ -1,8 +1,8 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # Docker
 
-- [[Docker Commandes]]
+- [[Docker Commands]]
 - [[Docker Dockerfile]]
 - [[Docker Compose]]
 - [[Docker Debug]]

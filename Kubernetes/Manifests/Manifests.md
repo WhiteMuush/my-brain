@@ -1,4 +1,4 @@
-Thème : [[Kubernetes]]
+Theme: [[Kubernetes]]
 
 # Manifests
 

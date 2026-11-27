@@ -1,8 +1,8 @@
-Thème : [[Helm]]
+Theme: [[Helm]]
 
 # Helm Argo CD
 
-1. **Ajouter le dépôt** :
+1. **Add the repository**:
 
    ```bash
    helm repo add argo https://argoproj.github.io/argo-helm
@@ -10,12 +10,12 @@ Thème : [[Helm]]
    helm search repo argo/argo-cd --versions | head -3
    ```
 
-2. **Écrire `helm/argocd/values.yaml` (version légère, une réplique de chaque)** :
+2. **Write `helm/argocd/values.yaml` (light version, one replica of each)**:
 
    ```yaml
    configs:
      params:
-       # TLS terminé par l'Ingress, ou accès par port-forward
+       # TLS terminated by the Ingress, or access through port-forward
        server.insecure: true
 
    dex:
@@ -34,7 +34,7 @@ Thème : [[Helm]]
      replicas: 1
    ```
 
-3. **Installer** :
+3. **Install**:
 
    ```bash
    helm upgrade --install argocd argo/argo-cd \
@@ -43,20 +43,20 @@ Thème : [[Helm]]
      --values helm/argocd/values.yaml --wait
    ```
 
-4. **Récupérer le mot de passe initial (utilisateur `admin`)** :
+4. **Get the initial password (user `admin`)**:
 
    ```bash
    kubectl get secret -n argocd argocd-initial-admin-secret \
      -o jsonpath='{.data.password}' | base64 -d; echo
    ```
 
-5. **Ouvrir l'interface** :
+5. **Open the UI**:
 
    ```bash
    kubectl port-forward -n argocd svc/argocd-server 8080:80
    ```
 
-6. **Déclarer l'application racine (App of Apps), qui déploie tout le dossier `apps/`** :
+6. **Declare the root application (App of Apps), which deploys the whole `apps/` folder**:
 
    ```yaml
    apiVersion: argoproj.io/v1alpha1
@@ -67,7 +67,7 @@ Thème : [[Helm]]
    spec:
      project: default
      source:
-       repoURL: https://<forge>/<groupe>/<projet>.git
+       repoURL: https://<forge>/<group>/<project>.git
        targetRevision: main
        path: manifests/argocd/apps
      destination:

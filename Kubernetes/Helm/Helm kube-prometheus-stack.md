@@ -1,10 +1,10 @@
-Thème : [[Helm]]
+Theme: [[Helm]]
 
 # Helm kube-prometheus-stack
 
-Prometheus, Alertmanager et Grafana en une release.
+Prometheus, Alertmanager and Grafana in a single release.
 
-1. **Ajouter le dépôt** :
+1. **Add the repository**:
 
    ```bash
    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -12,12 +12,12 @@ Prometheus, Alertmanager et Grafana en une release.
    helm search repo prometheus-community/kube-prometheus-stack --versions | head -3
    ```
 
-2. **Écrire `helm/kube-prometheus-stack/values.yaml`** :
+2. **Write `helm/kube-prometheus-stack/values.yaml`**:
 
    ```yaml
    prometheus:
      prometheusSpec:
-       # Lire tous les ServiceMonitor et règles du cluster, pas seulement ceux de la release
+       # Read every ServiceMonitor and rule in the cluster, not only the release's own
        serviceMonitorSelectorNilUsesHelmValues: false
        podMonitorSelectorNilUsesHelmValues: false
        ruleSelectorNilUsesHelmValues: false
@@ -41,7 +41,7 @@ Prometheus, Alertmanager et Grafana en une release.
                  storage: 2Gi
    ```
 
-3. **Installer** :
+3. **Install**:
 
    ```bash
    helm upgrade --install kube-prometheus-stack prometheus-community/kube-prometheus-stack \
@@ -50,14 +50,14 @@ Prometheus, Alertmanager et Grafana en une release.
      --values helm/kube-prometheus-stack/values.yaml --wait
    ```
 
-4. **Récupérer le mot de passe admin de Grafana** :
+4. **Get the Grafana admin password**:
 
    ```bash
    kubectl get secret -n monitoring kube-prometheus-stack-grafana \
      -o jsonpath='{.data.admin-password}' | base64 -d; echo
    ```
 
-5. **Ouvrir Grafana et Prometheus** :
+5. **Open Grafana and Prometheus**:
 
    ```bash
    kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80

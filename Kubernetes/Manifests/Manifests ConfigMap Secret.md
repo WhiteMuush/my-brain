@@ -1,8 +1,8 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests ConfigMap Secret
 
-1. **Créer la ConfigMap (réglages non sensibles)** :
+1. **Create the ConfigMap (non-sensitive settings)**:
 
    ```yaml
    apiVersion: v1
@@ -15,7 +15,7 @@ Thème : [[Manifests]]
      DB_HOST: postgres
    ```
 
-2. **Créer le Secret en ligne de commande, jamais en YAML commité** :
+2. **Create the Secret from the command line, never as committed YAML**:
 
    ```bash
    kubectl create secret generic <app>-secret -n <ns> \
@@ -23,7 +23,7 @@ Thème : [[Manifests]]
    kubectl create secret generic <app>-secret -n <ns> --from-env-file=.env
    ```
 
-3. **Les injecter en variables d'environnement** :
+3. **Inject them as environment variables**:
 
    ```yaml
    containers:
@@ -35,7 +35,7 @@ Thème : [[Manifests]]
              name: <app>-secret
    ```
 
-4. **Ou les monter en fichiers** :
+4. **Or mount them as files**:
 
    ```yaml
    containers:
@@ -50,16 +50,16 @@ Thème : [[Manifests]]
          name: <app>-config
    ```
 
-5. **Relire un secret** :
+5. **Read a secret back**:
 
    ```bash
    kubectl get secret <app>-secret -n <ns> -o jsonpath='{.data.DB_PASSWORD}' | base64 -d
    ```
 
-6. **Après un changement, redémarrer les pods (les variables ne se rechargent pas seules)** :
+6. **After a change, restart the pods (variables do not reload on their own)**:
 
    ```bash
    kubectl rollout restart deploy/<app> -n <ns>
    ```
 
-Un Secret est seulement encodé en base64, pas chiffré.
+A Secret is only base64 encoded, not encrypted.

@@ -1,8 +1,8 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # Kubernetes
 
-- [[Kubernetes Commandes]]
-- [[Kubernetes Cluster local]]
+- [[Kubernetes Commands]]
+- [[Kubernetes Local Cluster]]
 - [[Manifests]]
 - [[Helm]]

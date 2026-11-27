@@ -1,8 +1,8 @@
-Thème : [[Ansible]]
+Theme: [[Ansible]]
 
 # Ansible Playbook
 
-## Le minimum
+## The essentials
 
 ```yaml
 ---
@@ -28,14 +28,14 @@ ansible-playbook site.yml --check --diff
 ansible-playbook site.yml --diff
 ```
 
-- **`hosts`** : le groupe visé.
-- **`become: true`** : passe root.
-- **`tasks`** : la liste des tâches, chacune = un `name` + un module.
-- Relancer une 2e fois : il faut `changed=0`.
+- **`hosts`**: the targeted group.
+- **`become: true`**: becomes root.
+- **`tasks`**: the list of tasks, each one = a `name` + a module.
+- Run it a 2nd time: you must get `changed=0`.
 
-## Pour aller plus loin
+## Going further
 
-1. **Un playbook complet, avec ce qu'on utilise le plus souvent** :
+1. **A complete playbook, with what is used most often**:
 
    ```yaml
    ---
@@ -84,63 +84,63 @@ ansible-playbook site.yml --diff
          listen: Reload nginx
    ```
 
-2. **Ce que fait chaque ligne** :
+2. **What each line does**:
 
-   **En tête du play**
-   - **`name`** : une phrase qui dit ce que fait le play.
-     Elle s'affiche pendant l'exécution.
-   - **`hosts: web`** : le groupe de l'inventaire visé.
-   - **`become: true`** : passe en root avec sudo.
-     Tu peux aussi le mettre seulement sur les tâches qui en ont besoin.
-   - **`gather_facts: true`** : récupère les infos du serveur au début (OS, IP...).
-     Activé par défaut.
-   - **`vars`** : des variables pour ce play.
+   **Play header**
+   - **`name`**: a sentence that says what the play does.
+     It is shown during the run.
+   - **`hosts: web`**: the targeted inventory group.
+   - **`become: true`**: becomes root with sudo.
+     You can also set it only on the tasks that need it.
+   - **`gather_facts: true`**: gathers the server information at the start (OS, IP...).
+     Enabled by default.
+   - **`vars`**: variables for this play.
 
-   **Les tâches**
-   - Une tâche = un `name` + un module.
-     Toujours écrire le nom complet du module (`ansible.builtin.apt`, pas `apt`).
-   - **`name: [nginx, curl]`** : donner une liste au module `apt` installe tout en une fois, plus rapide qu'une boucle.
-   - `update_cache: true` + `cache_valid_time: 3600` : fait un `apt update`, sauf s'il date de moins d'une heure.
-   - **`mode: "0644"`** : **toujours entre guillemets**.
-     Sans guillemets, YAML lit un nombre et les droits deviennent faux.
-   - **`tags`** : une étiquette pour lancer seulement certaines tâches avec `--tags config`.
+   **Tasks**
+   - A task = a `name` + a module.
+     Always write the full module name (`ansible.builtin.apt`, not `apt`).
+   - **`name: [nginx, curl]`**: giving a list to the `apt` module installs everything at once, faster than a loop.
+   - `update_cache: true` + `cache_valid_time: 3600`: runs an `apt update`, unless the last one is less than an hour old.
+   - **`mode: "0644"`**: **always in quotes**.
+     Without quotes, YAML reads a number and the permissions end up wrong.
+   - **`tags`**: a label to run only some tasks with `--tags config`.
 
-   **Les handlers**
-   - **`notify: Reload nginx`** : "si cette tâche a changé quelque chose, préviens le handler Reload nginx".
-   - Le handler se lance **une seule fois, à la fin du play**, même si 5 tâches l'ont prévenu.
-   - Si rien n'a changé, il ne se lance pas.
-     Pas de redémarrage inutile.
-   - **`listen: Reload nginx`** : les deux handlers écoutent le même nom.
-     Ils se lancent dans l'ordre où ils sont écrits.
-   - Résultat : `nginx -t` teste d'abord la config.
-     Si elle est fausse, Ansible s'arrête **avant** de recharger, et le nginx en place continue de tourner.
-   - Le nom dans `notify` doit être **exactement** celui du `listen` (ou du `name` d'un handler).
+   **Handlers**
+   - **`notify: Reload nginx`**: "if this task changed something, notify the Reload nginx handler".
+   - The handler runs **only once, at the end of the play**, even if 5 tasks notified it.
+   - If nothing changed, it does not run.
+     No needless restart.
+   - **`listen: Reload nginx`**: both handlers listen to the same name.
+     They run in the order they are written.
+   - Result: `nginx -t` tests the config first.
+     If it is wrong, Ansible stops **before** reloading, and the running nginx keeps working.
+   - The name in `notify` must be **exactly** the one in `listen` (or a handler's `name`).
 
-3. **Lancer** :
+3. **Run**:
 
    ```bash
-   ansible-playbook site.yml --syntax-check     # erreurs de YAML ou de structure
-   ansible-playbook site.yml --check --diff     # simulation
-   ansible-playbook site.yml --diff             # pour de vrai
+   ansible-playbook site.yml --syntax-check     # YAML or structure errors
+   ansible-playbook site.yml --check --diff     # dry run
+   ansible-playbook site.yml --diff             # for real
    ```
 
-   En simulation, les tâches `command` et `shell` ne tournent pas : Ansible ne peut pas deviner leur effet.
+   In a dry run, `command` and `shell` tasks do not run: Ansible cannot guess their effect.
 
-4. **Lire le résultat** :
-   - `ok` (vert) : rien à faire, c'était déjà bon.
-   - `changed` (jaune) : Ansible a modifié quelque chose.
-   - `skipping` (bleu) : tâche sautée, sa condition `when` était fausse.
-   - `failed` (rouge) : erreur.
-     Ansible arrête ce serveur, les autres continuent.
-   - **`unreachable`** : SSH impossible.
-   - Le `PLAY RECAP` à la fin résume tout par serveur.
-     Il faut `failed=0` et `unreachable=0`.
+4. **Read the result**:
+   - `ok` (green): nothing to do, it was already fine.
+   - `changed` (yellow): Ansible modified something.
+   - `skipping` (blue): task skipped, its `when` condition was false.
+   - `failed` (red): error.
+     Ansible stops on that server, the others carry on.
+   - **`unreachable`**: SSH impossible.
+   - The `PLAY RECAP` at the end sums everything up per server.
+     You need `failed=0` and `unreachable=0`.
 
-5. **Contrôler l'idempotence** : relancer une 2e fois.
-   Il faut `changed=0` partout.
-   Une tâche toujours en `changed` est mal écrite (souvent un `command` sans `creates` ou `changed_when`).
+5. **Check idempotence**: run it a 2nd time.
+   You need `changed=0` everywhere.
+   A task that is always `changed` is badly written (often a `command` without `creates` or `changed_when`).
 
-6. **Mettre à jour un groupe de serveurs petit à petit** :
+6. **Update a group of servers little by little**:
 
    ```yaml
    - name: Update the web servers
@@ -149,6 +149,6 @@ ansible-playbook site.yml --diff
      max_fail_percentage: 0
    ```
 
-   - **`serial: 1`** : un serveur à la fois.
-     Les autres continuent de répondre pendant ce temps.
-   - **`max_fail_percentage: 0`** : au premier échec, on s'arrête avant de casser les suivants.
+   - **`serial: 1`**: one server at a time.
+     The others keep answering in the meantime.
+   - **`max_fail_percentage: 0`**: at the first failure, it stops before breaking the next ones.

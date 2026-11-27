@@ -1,8 +1,8 @@
-mv Thème : [[Docker]]
+Theme: [[Docker]]
 
 # Docker Dockerfile
 
-1. **Écrire le `Dockerfile` en deux étapes (exemple Go)** :
+1. **Write the `Dockerfile` in two stages (Go example)**:
 
    ```dockerfile
    # syntax=docker/dockerfile:1
@@ -10,13 +10,13 @@ mv Thème : [[Docker]]
    # Build
    FROM golang:<version>-alpine AS builder
    WORKDIR /src
-   # Dépendances d'abord : cette couche reste en cache tant que go.mod ne change pas
+   # Dependencies first: this layer stays cached as long as go.mod does not change
    COPY go.mod go.sum ./
    RUN go mod download
    COPY . .
    RUN CGO_ENABLED=0 go build -o /out/app .
 
-   # Runtime : seulement le binaire
+   # Runtime: only the binary
    FROM alpine:<version> AS runtime
    RUN addgroup -S app && adduser -S -H app -G app
    COPY --from=builder --chown=app:app /out/app /usr/local/bin/app
@@ -27,9 +27,9 @@ mv Thème : [[Docker]]
    ENTRYPOINT ["app"]
    ```
 
-   Pour un binaire statique, `gcr.io/distroless/static-debian12` en runtime : pas de shell, surface minimale (et pas de `HEALTHCHECK` avec wget).
+   For a static binary, `gcr.io/distroless/static-debian12` as runtime: no shell, minimal surface (and no `HEALTHCHECK` with wget).
 
-2. **Écrire le `.dockerignore`** :
+2. **Write the `.dockerignore`**:
 
    ```
    .git
@@ -43,7 +43,7 @@ mv Thème : [[Docker]]
    *.md
    ```
 
-3. **Un secret nécessaire au build passe par un montage, jamais par `ARG` ou `ENV`** :
+3. **A secret needed at build time goes through a mount, never through `ARG` or `ENV`**:
 
    ```dockerfile
    RUN --mount=type=secret,id=token TOKEN="$(cat /run/secrets/token)" ./fetch-deps.sh
@@ -53,19 +53,19 @@ mv Thème : [[Docker]]
    docker build --secret id=token,src=./token.txt -t <image>:<tag> .
    ```
 
-4. **Construire, puis scanner avant de pousser** :
+4. **Build, then scan before pushing**:
 
    ```bash
    docker build -t <image>:<tag> .
    trivy image --severity HIGH,CRITICAL --exit-code 1 <image>:<tag>
    ```
 
-5. **Vérifier** :
+5. **Check**:
 
    ```bash
-   docker run --rm <image>:<tag> id          # ne doit pas être uid=0
-   docker images <image>                     # taille
-   docker history <image>:<tag>              # aucun secret dans les couches
+   docker run --rm <image>:<tag> id          # must not be uid=0
+   docker images <image>                     # size
+   docker history <image>:<tag>              # no secret in the layers
    ```
 
-Règles : version d'image de base précise (jamais `latest`), `USER` non-root, `HEALTHCHECK`, `.dockerignore` toujours présent.
+Rules: pinned base image version (never `latest`), non-root `USER`, `HEALTHCHECK`, `.dockerignore` always present.

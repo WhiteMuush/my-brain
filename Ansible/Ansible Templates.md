@@ -1,15 +1,15 @@
-Thème : [[Ansible]]
+Theme: [[Ansible]]
 
 # Ansible Templates
 
-Un template, c'est un fichier de config avec des trous.
+A template is a config file with blanks.
 
-Ansible remplit les trous avec tes variables, puis copie le résultat sur le serveur.
-Le langage des trous s'appelle **Jinja2**, et le fichier finit par `.j2`.
+Ansible fills the blanks with your variables, then copies the result to the server.
+The language of the blanks is called **Jinja2**, and the file ends with `.j2`.
 
-## Le minimum
+## The essentials
 
-Le fichier `templates/site.conf.j2`, avec un trou :
+The file `templates/site.conf.j2`, with one blank:
 
 ```jinja
 server {
@@ -17,7 +17,7 @@ server {
 }
 ```
 
-La tâche qui le remplit et le copie sur le serveur :
+The task that fills it and copies it to the server:
 
 ```yaml
 - name: Deploy the nginx config
@@ -27,11 +27,11 @@ La tâche qui le remplit et le copie sur le serveur :
     mode: "0644"
 ```
 
-- **`src`** : le modèle `.j2`, **`dest`** : le fichier final sur le serveur.
+- **`src`**: the `.j2` template, **`dest`**: the final file on the server.
 
-## Pour aller plus loin
+## Going further
 
-1. **Écrire `roles/nginx/templates/site.conf.j2`** :
+1. **Write `roles/nginx/templates/site.conf.j2`**:
 
    ```jinja
    {{ ansible_managed | comment }}
@@ -52,15 +52,15 @@ La tâche qui le remplit et le copie sur le serveur :
    }
    ```
 
-   - **`{{ variable }}`** : remplacé par la valeur de la variable.
-   - `{% for ... %}` ... `{% endfor %}` : répète le bloc pour chaque élément de la liste.
-   - `{% if ... %}` ... `{% endif %}` : met le bloc seulement si la condition est vraie.
-   - **`{# texte #}`** : un commentaire Jinja, qui n'apparaît pas dans le fichier final.
-   - **`{{ ansible_managed | comment }}`** : ajoute en haut "fichier géré par Ansible".
-     Ça prévient les collègues que leurs modifs à la main seront écrasées.
-   - **`inventory_hostname`** : le nom du serveur dans l'inventaire.
+   - **`{{ variable }}`**: replaced by the value of the variable.
+   - `{% for ... %}` ... `{% endfor %}`: repeats the block for each item of the list.
+   - `{% if ... %}` ... `{% endif %}`: includes the block only if the condition is true.
+   - **`{# text #}`**: a Jinja comment, which does not appear in the final file.
+   - **`{{ ansible_managed | comment }}`**: adds "file managed by Ansible" at the top.
+     It warns colleagues that their manual edits will be overwritten.
+   - **`inventory_hostname`**: the server's name in the inventory.
 
-2. **Donner les valeurs dans `roles/nginx/defaults/main.yml`** :
+2. **Give the values in `roles/nginx/defaults/main.yml`**:
 
    ```yaml
    nginx_port: 80
@@ -72,7 +72,7 @@ La tâche qui le remplit et le copie sur le serveur :
        backend: http://127.0.0.1:9000
    ```
 
-3. **Déployer le template** :
+3. **Deploy the template**:
 
    ```yaml
    - name: Deploy the site config
@@ -86,24 +86,24 @@ La tâche qui le remplit et le copie sur le serveur :
      notify: Reload nginx
    ```
 
-   - **`src`** : dans un rôle, Ansible cherche tout seul dans le dossier `templates/` du rôle.
-   - **`backup: true`** : garde une copie datée de l'ancien fichier sur le serveur, au cas où.
-   - **`notify`** : recharge nginx seulement si le fichier a vraiment changé.
-     Le handler teste la config avec `nginx -t` avant de recharger (exemple complet dans la note Ansible Playbook).
-   - **`validate: <commande> %s`** : teste le fichier **avant** de le mettre en place.
-     À utiliser seulement pour un fichier de config **complet**, comme `sshd_config` (`validate: /usr/sbin/sshd -t -f %s`).
-     Un morceau de config, comme un site nginx, échouerait toujours au test.
+   - **`src`**: in a role, Ansible looks in the role's `templates/` folder on its own.
+   - **`backup: true`**: keeps a dated copy of the old file on the server, just in case.
+   - **`notify`**: reloads nginx only if the file really changed.
+     The handler tests the config with `nginx -t` before reloading (full example in the Ansible Playbook note).
+   - **`validate: <command> %s`**: tests the file **before** putting it in place.
+     Use it only for a **complete** config file, like `sshd_config` (`validate: /usr/sbin/sshd -t -f %s`).
+     A piece of config, like an nginx site, would always fail the test.
 
-4. **Voir le résultat sans rien changer** :
+4. **See the result without changing anything**:
 
    ```bash
    ansible-playbook site.yml --check --diff --tags config
    ```
 
-   `--diff` affiche les lignes ajoutées et retirées dans le fichier.
+   `--diff` shows the lines added and removed in the file.
 
-`template` ou `copy` ?
-- `copy` : le fichier est identique partout.
-  Il va dans `files/`.
-- `template` : le fichier contient des variables.
-  Il va dans `templates/`.
+`template` or `copy`?
+- `copy`: the file is identical everywhere.
+  It goes in `files/`.
+- `template`: the file contains variables.
+  It goes in `templates/`.

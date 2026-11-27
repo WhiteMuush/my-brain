@@ -1,21 +1,21 @@
-Thème : [[OpenStack]]
+Theme: [[OpenStack]]
 
 # OpenStack DevStack
 
-Tout OpenStack sur une seule VM, pour apprendre.
+All of OpenStack on a single VM, for learning.
 
-Jamais en production.
+Never in production.
 
-1. Préparer une VM jetable : Ubuntu LTS, 12 Go de RAM, 6 cœurs, 80 Go de disque, **IP fixe**.
-   Faire un snapshot avant l'installation.
+1. Prepare a throwaway VM: Ubuntu LTS, 12 GB of RAM, 6 cores, 80 GB of disk, **static IP**.
+   Take a snapshot before the installation.
 
-2. **Vérifier la virtualisation** :
+2. **Check virtualization**:
 
    ```bash
-   grep -cE '(vmx|svm)' /proc/cpuinfo      # 0 = pas de KVM, ajouter LIBVIRT_TYPE=qemu
+   grep -cE '(vmx|svm)' /proc/cpuinfo      # 0 = no KVM, add LIBVIRT_TYPE=qemu
    ```
 
-3. **Créer l'utilisateur `stack` (DevStack refuse root)** :
+3. **Create the `stack` user (DevStack refuses root)**:
 
    ```bash
    sudo apt-get install -y git acl
@@ -25,7 +25,7 @@ Jamais en production.
    sudo -u stack -i
    ```
 
-4. **Récupérer DevStack sur la dernière branche stable** :
+4. **Get DevStack on the latest stable branch**:
 
    ```bash
    git clone https://opendev.org/openstack/devstack
@@ -34,16 +34,16 @@ Jamais en production.
    git checkout stable/<version>
    ```
 
-5. **Écrire `local.conf`** :
+5. **Write `local.conf`**:
 
    ```ini
    [[local|localrc]]
-   ADMIN_PASSWORD=<mot de passe>
+   ADMIN_PASSWORD=<password>
    DATABASE_PASSWORD=$ADMIN_PASSWORD
    RABBIT_PASSWORD=$ADMIN_PASSWORD
    SERVICE_PASSWORD=$ADMIN_PASSWORD
 
-   HOST_IP=<ip privée de la VM>
+   HOST_IP=<private ip of the VM>
    FLOATING_RANGE=172.24.4.0/24
 
    disable_service tempest
@@ -53,32 +53,32 @@ Jamais en production.
    LOGDAYS=2
    ```
 
-6. **Si la VM a moins de 16 Go, ajouter du swap (sinon `stack.sh` est tué en route)** :
+6. **If the VM has less than 16 GB, add swap (otherwise `stack.sh` gets killed halfway)**:
 
    ```bash
    sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile
    sudo mkswap /swapfile && sudo swapon /swapfile
    ```
 
-7. **Lancer (30 à 60 minutes)** :
+7. **Run (30 to 60 minutes)**:
 
    ```bash
    ./stack.sh
    ```
 
-8. **En cas d'échec** :
+8. **If it fails**:
 
    ```bash
    tail -50 /opt/stack/logs/stack.sh.log
    ./unstack.sh && ./clean.sh && ./stack.sh
    ```
 
-9. **Horizon sans l'exposer sur internet** :
+9. **Horizon without exposing it to the internet**:
 
    ```bash
    ssh -L 8080:localhost:80 <user>@<vm>
    ```
 
-   Puis http://localhost:8080/dashboard
+   Then http://localhost:8080/dashboard
 
-DevStack ne survit pas à un redémarrage : relancer `./stack.sh` ou revenir au snapshot.
+DevStack does not survive a reboot: run `./stack.sh` again or go back to the snapshot.

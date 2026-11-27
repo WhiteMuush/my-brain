@@ -1,8 +1,8 @@
-Thème : [[OpenStack]]
+Theme: [[OpenStack]]
 
 # OpenStack CLI
 
-1. **Installer le client** :
+1. **Install the client**:
 
    ```bash
    sudo apt-get install -y pipx
@@ -10,42 +10,42 @@ Thème : [[OpenStack]]
    pipx ensurepath
    ```
 
-2. **Écrire `~/.config/openstack/clouds.yaml` (le mot de passe y est en clair, jamais dans Git)** :
+2. **Write `~/.config/openstack/clouds.yaml` (the password is in plain text there, never in Git)**:
 
    ```yaml
    clouds:
      <cloud>:
        auth:
          auth_url: https://<keystone>/v3
-         username: <utilisateur>
-         password: <mot de passe>
-         project_name: <projet>
+         username: <user>
+         password: <password>
+         project_name: <project>
          user_domain_name: Default
          project_domain_name: Default
-       region_name: <région>
+       region_name: <region>
        interface: public
        identity_api_version: 3
    ```
 
-   Le fournisseur donne souvent ce fichier tout prêt dans Horizon : **Accès API > Télécharger clouds.yaml**.
+   The provider often gives this file ready to use in Horizon: **API Access > Download clouds.yaml**.
 
-3. **Protéger le fichier** :
+3. **Protect the file**:
 
    ```bash
    chmod 600 ~/.config/openstack/clouds.yaml
    ```
 
-4. **Choisir le cloud et tester** :
+4. **Pick the cloud and test**:
 
    ```bash
    export OS_CLOUD=<cloud>
    openstack token issue
    ```
 
-5. **Ne jamais mélanger `OS_CLOUD` avec les variables `OS_*` d'un fichier `openrc`** :
+5. **Never mix `OS_CLOUD` with the `OS_*` variables of an `openrc` file**:
 
    ```bash
    env | grep '^OS_'
    ```
 
-Erreur 401 : le serveur a répondu, ce sont les identifiants qui sont faux.
+Error 401: the server answered, the credentials are wrong.

@@ -1,25 +1,25 @@
-Thème : [[Terraform]]
+Theme: [[Terraform]]
 
 # Terraform Modules
 
-1. **Créer `modules/<nom>/` avec `main.tf`, `variables.tf` et `outputs.tf`.**
+1. **Create `modules/<name>/` with `main.tf`, `variables.tf` and `outputs.tf`.**
 
-2. **Typer chaque variable et valider ce qui est connu d'avance** :
+2. **Type every variable and validate what is known in advance**:
 
    ```hcl
    variable "name_prefix" {
-     description = "Préfixe de nommage des ressources."
+     description = "Naming prefix for the resources."
      type        = string
    }
 
    variable "subnet_prefix" {
-     description = "Plage du sous-réseau."
+     description = "Subnet range."
      type        = string
      default     = "10.0.1.0/24"
 
      validation {
        condition     = can(cidrhost(var.subnet_prefix, 0))
-       error_message = "subnet_prefix doit être un CIDR valide."
+       error_message = "subnet_prefix must be a valid CIDR."
      }
    }
 
@@ -29,15 +29,15 @@ Thème : [[Terraform]]
    }
    ```
 
-3. **Exposer ce dont l'appelant a besoin dans `outputs.tf`** :
+3. **Expose what the caller needs in `outputs.tf`**:
 
    ```hcl
    output "subnet_id" {
-     value = <ressource>.this.id
+     value = <resource>.this.id
    }
    ```
 
-4. **Appeler le module depuis l'environnement** :
+4. **Call the module from the environment**:
 
    ```hcl
    module "network" {
@@ -48,10 +48,10 @@ Thème : [[Terraform]]
    }
    ```
 
-5. **Écrire le test `modules/<nom>/tests/<nom>.tftest.hcl`**, sans rien créer grâce au provider simulé :
+5. **Write the test `modules/<name>/tests/<name>.tftest.hcl`**, without creating anything thanks to the mock provider:
 
    ```hcl
-   mock_provider "<nom du provider>" {}
+   mock_provider "<provider name>" {}
 
    variables {
      name_prefix = "test"
@@ -61,8 +61,8 @@ Thème : [[Terraform]]
      command = plan
 
      assert {
-       condition     = <ressource>.this.name == "net-test"
-       error_message = "Le nom doit être net-<name_prefix>."
+       condition     = <resource>.this.name == "net-test"
+       error_message = "The name must be net-<name_prefix>."
      }
    }
 
@@ -70,14 +70,14 @@ Thème : [[Terraform]]
      command = plan
 
      variables {
-       subnet_prefix = "pas-un-cidr"
+       subnet_prefix = "not-a-cidr"
      }
 
      expect_failures = [var.subnet_prefix]
    }
    ```
 
-6. **Lancer le test depuis le dossier du module** :
+6. **Run the test from the module folder**:
 
    ```bash
    terraform init -backend=false

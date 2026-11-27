@@ -1,8 +1,8 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests Service
 
-Interne au cluster (cas par défaut) :
+Internal to the cluster (default case):
 
 ```yaml
 apiVersion: v1
@@ -19,7 +19,7 @@ spec:
       targetPort: 8080
 ```
 
-Accès depuis la machine, sur Kind :
+Access from the machine, on Kind:
 
 ```yaml
 spec:
@@ -32,14 +32,14 @@ spec:
       nodePort: 30080
 ```
 
-Sur un vrai cloud, `type: LoadBalancer` crée une IP publique.
+On a real cloud, `type: LoadBalancer` creates a public IP.
 
-Pour du HTTP, préférer un ClusterIP derrière un Ingress.
+For HTTP, prefer a ClusterIP behind an Ingress.
 
-Vérifier que le Service trouve bien les pods :
+Check that the Service finds the pods:
 
 ```bash
 kubectl get endpointslices -n <ns> -l kubernetes.io/service-name=<app>
 ```
 
-Liste vide : le `selector` ne correspond pas aux labels des pods.
+Empty list: the `selector` does not match the pod labels.

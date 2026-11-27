@@ -1,13 +1,13 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests Deployment
 
-Un Deployment, c'est ce qui dit à Kubernetes : "garde-moi toujours 3 copies de mon appli qui tournent".
-Si un pod meurt, il en relance un.
+A Deployment is what tells Kubernetes: "always keep 3 copies of my app running for me".
+If a pod dies, it starts a new one.
 
-Si tu changes l'image, il remplace les pods un par un.
+If you change the image, it replaces the pods one by one.
 
-1. **Écrire `deployment.yaml`** :
+1. **Write `deployment.yaml`**:
 
    ```yaml
    apiVersion: apps/v1
@@ -45,7 +45,7 @@ Si tu changes l'image, il remplace les pods un par un.
                  app: <app>
          containers:
            - name: <app>
-             image: <image>:<tag précis>
+             image: <image>:<pinned tag>
              ports:
                - containerPort: 8080
              resources:
@@ -78,73 +78,73 @@ Si tu changes l'image, il remplace les pods un par un.
                failureThreshold: 3
    ```
 
-2. **Ce que fait chaque bloc** :
+2. **What each block does**:
 
-   **La mise à jour**
-   - **`replicas: 3`** : le nombre de copies de ton appli.
-     Une qui tombe, il en reste deux pour répondre.
-   - **`maxSurge: 1`** : pendant une mise à jour, Kubernetes peut créer 1 pod en plus avant d'enlever un ancien.
-   - **`maxUnavailable: 0`** : il n'enlève jamais un ancien pod avant que le nouveau soit prêt.
-     Résultat : zéro coupure.
+   **The update**
+   - **`replicas: 3`**: the number of copies of your app.
+     If one goes down, two are left to answer.
+   - **`maxSurge: 1`**: during an update, Kubernetes can create 1 extra pod before removing an old one.
+   - **`maxUnavailable: 0`**: it never removes an old pod before the new one is ready.
+     Result: zero downtime.
 
-   **Le lien entre le Deployment et ses pods**
-   - `selector.matchLabels` et `template.metadata.labels` : c'est l'étiquette qui relie le Deployment à ses pods.
-     Les deux doivent être **identiques**, sinon Kubernetes refuse le fichier.
+   **The link between the Deployment and its pods**
+   - `selector.matchLabels` and `template.metadata.labels`: this is the label that ties the Deployment to its pods.
+     Both must be **identical**, otherwise Kubernetes rejects the file.
 
-   **La sécurité du pod**
-   - `runAsNonRoot` et `runAsUser: 10001` : l'appli tourne avec un utilisateur normal, pas root.
-     Si quelqu'un la pirate, il n'a pas les pleins pouvoirs.
-   - **`fsGroup: 10001`** : les volumes montés appartiennent à ce groupe, donc l'appli peut écrire dedans même sans être root.
-   - **`seccompProfile: RuntimeDefault`** : bloque les appels système dangereux dont une appli normale n'a jamais besoin.
+   **Pod security**
+   - `runAsNonRoot` and `runAsUser: 10001`: the app runs as a normal user, not root.
+     If someone hacks it, they do not get full power.
+   - **`fsGroup: 10001`**: mounted volumes belong to this group, so the app can write to them even without being root.
+   - **`seccompProfile: RuntimeDefault`**: blocks the dangerous system calls a normal app never needs.
 
-   **La répartition sur les machines**
-   - **`topologySpreadConstraints`** : essaie de mettre les pods sur des nœuds différents.
-     Si un nœud tombe, tu ne perds pas toutes tes copies d'un coup.
-   - **`whenUnsatisfiable: ScheduleAnyway`** : si ce n'est pas possible (pas assez de nœuds), il les place quand même au lieu de bloquer.
+   **Spreading over the machines**
+   - **`topologySpreadConstraints`**: tries to put the pods on different nodes.
+     If a node goes down, you do not lose all your copies at once.
+   - **`whenUnsatisfiable: ScheduleAnyway`**: if that is not possible (not enough nodes), it places them anyway instead of blocking.
 
-   **L'image**
-   - **`image`** : toujours un tag précis comme `1.4.2`, jamais `latest`.
-     Avec `latest`, tu ne sais pas quelle version tourne vraiment.
+   **The image**
+   - **`image`**: always a pinned tag like `1.4.2`, never `latest`.
+     With `latest`, you do not know which version is really running.
 
-   **Les ressources**
-   - **`requests`** : ce que Kubernetes **réserve** pour le pod.
-     Il s'en sert pour choisir sur quel nœud le placer.
-   - **`limits.memory`** : le maximum de RAM. Au-delà, le pod est tué (erreur `OOMKilled`).
-   - Pas de `limits.cpu` : volontaire.
-     Une limite CPU ralentit l'appli même quand la machine a du CPU libre.
-   - `50m` = 5 % d'un cœur.
-     `64Mi` = 64 Mo.
+   **Resources**
+   - **`requests`**: what Kubernetes **reserves** for the pod.
+     It uses this to choose which node to place it on.
+   - **`limits.memory`**: the maximum RAM. Beyond it, the pod is killed (`OOMKilled` error).
+   - No `limits.cpu`: on purpose.
+     A CPU limit slows the app down even when the machine has free CPU.
+   - `50m` = 5% of a core.
+     `64Mi` = 64 MB.
 
-   **La sécurité du conteneur**
-   - **`allowPrivilegeEscalation: false`** : l'appli ne peut pas devenir root en cours de route.
-   - **`readOnlyRootFilesystem: true`** : personne ne peut modifier les fichiers du conteneur.
-     Si l'appli doit écrire dans `/tmp`, monte un volume `emptyDir` dessus.
-   - **`capabilities.drop: ALL`** : retire tous les droits spéciaux Linux (ouvrir le port 80, changer l'heure...).
-     Une appli web n'en a pas besoin.
+   **Container security**
+   - **`allowPrivilegeEscalation: false`**: the app cannot become root along the way.
+   - **`readOnlyRootFilesystem: true`**: nobody can modify the container's files.
+     If the app must write to `/tmp`, mount an `emptyDir` volume on it.
+   - **`capabilities.drop: ALL`**: removes all special Linux privileges (opening port 80, changing the clock...).
+     A web app does not need them.
 
-   **Les sondes (probes)**
-   - **`startupProbe`** : "est-ce que l'appli a fini de démarrer ?".
-     Ici, elle a 30 × 5 s = 2 min 30 pour démarrer.
-     Les deux autres sondes attendent qu'elle réponde.
-   - **`readinessProbe`** : "est-ce qu'elle peut recevoir du trafic ?".
-     Si non, le Service arrête de lui envoyer des requêtes, sans la tuer.
-   - **`livenessProbe`** : "est-ce qu'elle est plantée ?".
-     Après 3 échecs d'affilée, Kubernetes redémarre le conteneur.
-   - Pas d'URL `/healthz` dans ton appli : remplace `httpGet` par `tcpSocket: { port: 8080 }`, qui vérifie juste que le port répond.
+   **Probes**
+   - **`startupProbe`**: "has the app finished starting?".
+     Here, it has 30 × 5 s = 2 min 30 to start.
+     The two other probes wait until it answers.
+   - **`readinessProbe`**: "can it receive traffic?".
+     If not, the Service stops sending it requests, without killing it.
+   - **`livenessProbe`**: "has it crashed?".
+     After 3 failures in a row, Kubernetes restarts the container.
+   - No `/healthz` URL in your app: replace `httpGet` with `tcpSocket: { port: 8080 }`, which only checks that the port answers.
 
-3. **Appliquer et suivre le déploiement** :
+3. **Apply and follow the rollout**:
 
    ```bash
    kubectl apply -f deployment.yaml
    kubectl rollout status deploy/<app> -n <ns>
    ```
 
-   `rollout status` attend que tous les pods soient prêts, et te dit si ça coince.
+   `rollout status` waits until all the pods are ready, and tells you if something is stuck.
 
-4. **Régler les ressources avec la vraie consommation** :
+4. **Tune the resources with the real usage**:
 
    ```bash
    kubectl top pods -n <ns>
    ```
 
-   Mets les `requests` un peu au-dessus de la conso normale, et la limite mémoire à environ 2 fois.
+   Set the `requests` a little above normal usage, and the memory limit at about 2 times that.

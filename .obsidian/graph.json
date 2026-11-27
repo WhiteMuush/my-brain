@@ -57,7 +57,7 @@
       }
     },
     {
-      "query": "path:\"Sécurité/\"",
+      "query": "path:\"Security/\"",
       "color": {
         "a": 1,
         "rgb": 2278750

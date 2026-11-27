@@ -1,8 +1,8 @@
-Thème : [[Kubernetes]]
+Theme: [[Kubernetes]]
 
 # Helm
 
-- [[Helm Commandes]]
+- [[Helm Commands]]
 - [[Helm Traefik]]
 - [[Helm cert-manager]]
 - [[Helm kube-prometheus-stack]]

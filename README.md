@@ -1,12 +1,12 @@
 # My-Brain
 
-Vault Obsidian de documentation rapide : Docker, Kubernetes, Terraform, Ansible et sécurité.
+Obsidian vault of quick documentation: Docker, Kubernetes, Terraform, Ansible and security.
 
-Chaque note dit comment on fait, sans plus.
+Each note says how to do it, nothing more.
 
-## Installer sur Linux
+## Install on Linux
 
-1. **Installer Git et Obsidian** :
+1. **Install Git and Obsidian**:
 
    ```bash
    sudo apt install -y git flatpak
@@ -14,40 +14,40 @@ Chaque note dit comment on fait, sans plus.
    flatpak install -y flathub md.obsidian.Obsidian
    ```
 
-   - Sans Flatpak, prendre le paquet `.deb` ou l'AppImage sur le site d'Obsidian.
+   - Without Flatpak, get the `.deb` package or the AppImage from the Obsidian website.
 
-2. **Cloner le dépôt** :
+2. **Clone the repository**:
 
    ```bash
    git clone https://github.com/WhiteMuush/my-brain.git ~/my-brain
    ```
 
-3. **Ouvrir le coffre** : dans Obsidian, choisir **Ouvrir un dossier comme coffre**, puis `~/my-brain`.
+3. **Open the vault**: in Obsidian, choose **Open folder as vault**, then `~/my-brain`.
 
-4. **Activer le graphe figé** : **Paramètres**, **Plugins communautaires**, **Activer**, puis cocher **Graphe figé**.
+4. **Enable the frozen graph**: **Settings**, **Community plugins**, **Turn on**, then tick **Frozen Graph**.
 
-   - Le plugin est déjà dans le dépôt : rien à télécharger.
-   - Obsidian n'active aucun plugin tout seul après un clone, c'est voulu.
+   - The plugin is already in the repository: nothing to download.
+   - Obsidian enables no plugin on its own after a clone, on purpose.
 
-5. **Partir de la note My-Brain**, ou ouvrir la vue graphe.
+5. **Start from the My-Brain note**, or open the graph view.
 
-Le style de lecture `lisibilite` est actif dès l'ouverture.
+The `readability` reading style is active as soon as the vault opens.
 
-Aucune synchronisation n'est fournie : le clone reste local.
+No sync is provided: the clone stays local.
 
 ## Structure
 
-- `My-Brain.md` liste les thèmes.
-- Un dossier par thème, avec une note du même nom qui liste ses notes.
-- Chaque note commence par `Thème : [[Parent]]`.
-- Le nom d'une note commence par le nom de son thème.
+- `My-Brain.md` lists the themes.
+- One folder per theme, with a note of the same name that lists its notes.
+- Each note starts with `Theme: [[Parent]]`.
+- A note's name starts with the name of its theme.
 
-## Format des notes
+## Note format
 
-- **Une phrase par ligne**, une ligne vide entre les étapes.
-- **Mots-clés en gras** pour accrocher l'œil.
-- **Encadrés colorés** à sens fixe :
-  - `[!TIP]` vert : la solution.
-  - `[!WARNING]` orange : un piège.
-  - `[!CAUTION]` rouge : une action dangereuse.
-  - `[!IMPORTANT]` violet : la règle à retenir.
+- **One sentence per line**, a blank line between steps.
+- **Keywords in bold** to catch the eye.
+- **Colored callouts** with a fixed meaning:
+  - `[!TIP]` green: the solution.
+  - `[!WARNING]` orange: a trap.
+  - `[!CAUTION]` red: a dangerous action.
+  - `[!IMPORTANT]` purple: the rule to remember.

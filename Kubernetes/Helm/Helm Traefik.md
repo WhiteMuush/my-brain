@@ -1,18 +1,18 @@
-Thème : [[Helm]]
+Theme: [[Helm]]
 
 # Helm Traefik
 
-Contrôleur d'Ingress.
+Ingress controller.
 
-Remplace ingress-nginx, arrêté par Kubernetes en mars 2026.
+Replaces ingress-nginx, retired by Kubernetes in March 2026.
 
-1. **Voir la dernière version** :
+1. **Check the latest version**:
 
    ```bash
    helm show chart oci://ghcr.io/traefik/helm/traefik | grep '^version'
    ```
 
-2. **Écrire `helm/traefik/values.yaml`** :
+2. **Write `helm/traefik/values.yaml`**:
 
    ```yaml
    deployment:
@@ -40,11 +40,11 @@ Remplace ingress-nginx, arrêté par Kubernetes en mars 2026.
 
    ingressRoute:
      dashboard:
-       # Seulement sur l'entrée interne, accessible par port-forward
+       # Only on the internal entry point, reachable through port-forward
        enabled: true
    ```
 
-3. **Installer** :
+3. **Install**:
 
    ```bash
    helm upgrade --install traefik oci://ghcr.io/traefik/helm/traefik \
@@ -53,17 +53,17 @@ Remplace ingress-nginx, arrêté par Kubernetes en mars 2026.
      --values helm/traefik/values.yaml --wait
    ```
 
-4. **Vérifier** :
+4. **Check**:
 
    ```bash
    kubectl get pods,svc -n traefik
    kubectl get ingressclass
    ```
 
-5. **Ouvrir le dashboard** :
+5. **Open the dashboard**:
 
    ```bash
    kubectl port-forward -n traefik deploy/traefik 9000:8080
    ```
 
-   Puis http://localhost:9000/dashboard/
+   Then http://localhost:9000/dashboard/

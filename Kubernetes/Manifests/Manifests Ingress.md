@@ -1,8 +1,8 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests Ingress
 
-Prérequis : Traefik et cert-manager installés avec Helm.
+Prerequisites: Traefik and cert-manager installed with Helm.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -17,10 +17,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - <domaine>
+        - <domain>
       secretName: <app>-tls
   rules:
-    - host: <domaine>
+    - host: <domain>
       http:
         paths:
           - path: /
@@ -32,10 +32,10 @@ spec:
                   number: 80
 ```
 
-Vérifier :
+Check:
 
 ```bash
 kubectl get ingress -n <ns>
-kubectl get certificate -n <ns>          # READY doit passer à True
-curl -I https://<domaine>
+kubectl get certificate -n <ns>          # READY must turn True
+curl -I https://<domain>
 ```

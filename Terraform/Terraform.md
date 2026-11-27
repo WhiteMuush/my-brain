@@ -1,8 +1,8 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # Terraform
 
-- [[Terraform Structure projet]]
-- [[Terraform Commandes]]
+- [[Terraform Project Structure]]
+- [[Terraform Commands]]
 - [[Terraform Modules]]
 - [[Terraform State GitLab]]

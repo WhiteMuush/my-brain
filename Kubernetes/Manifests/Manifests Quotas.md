@@ -1,8 +1,8 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests Quotas
 
-1. **Valeurs par défaut et bornes pour chaque conteneur du namespace** :
+1. **Defaults and bounds for each container in the namespace**:
 
    ```yaml
    apiVersion: v1
@@ -13,10 +13,10 @@ Thème : [[Manifests]]
    spec:
      limits:
        - type: Container
-         default:            # limit si le conteneur n'en déclare pas
+         default:            # limit if the container does not declare one
            cpu: 200m
            memory: 128Mi
-         defaultRequest:     # request si le conteneur n'en déclare pas
+         defaultRequest:     # request if the container does not declare one
            cpu: 50m
            memory: 64Mi
          max:
@@ -27,7 +27,7 @@ Thème : [[Manifests]]
            memory: 32Mi
    ```
 
-2. **Plafond total du namespace** :
+2. **Total cap for the namespace**:
 
    ```yaml
    apiVersion: v1
@@ -44,12 +44,12 @@ Thème : [[Manifests]]
        pods: "12"
    ```
 
-3. **Vérifier la consommation** :
+3. **Check the usage**:
 
    ```bash
    kubectl describe resourcequota quota -n <ns>
    kubectl describe limitrange limits -n <ns>
    ```
 
-- Le quota **refuse la création** d'un pod en trop, il ne tue rien qui tourne déjà.
-- Prévoir de la marge dans `pods` pour les pods en plus pendant un rolling update.
+- The quota **refuses to create** one pod too many, it does not kill anything already running.
+- Leave headroom in `pods` for the extra pods during a rolling update.

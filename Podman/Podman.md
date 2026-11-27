@@ -1,7 +1,7 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # Podman
 
-- [[Podman Commandes]]
+- [[Podman Commands]]
 - [[Podman Compose]]
 - [[Podman systemd]]

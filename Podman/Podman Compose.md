@@ -1,14 +1,14 @@
-Thème : [[Podman]]
+Theme: [[Podman]]
 
 # Podman Compose
 
-1. **Installer** :
+1. **Install**:
 
    ```bash
    sudo apt-get install -y podman-compose
    ```
 
-2. **Reprendre le même `compose.yaml` que Docker, avec les noms d'images complets** :
+2. **Reuse the same `compose.yaml` as Docker, with full image names**:
 
    ```yaml
    services:
@@ -16,7 +16,7 @@ Thème : [[Podman]]
        image: docker.io/library/postgres:<version>-alpine
    ```
 
-3. **Lancer** :
+3. **Run**:
 
    ```bash
    podman compose up -d
@@ -25,6 +25,6 @@ Thème : [[Podman]]
    podman compose down
    ```
 
-4. **Ports de l'hôte au-dessus de 1024 en rootless (`8080:80`, pas `80:80`).**
+4. **Host ports above 1024 in rootless mode (`8080:80`, not `80:80`).**
 
-5. **Si un service doit démarrer avec la machine, passer plutôt par systemd et Quadlet.**
+5. **If a service must start with the machine, use systemd and Quadlet instead.**

@@ -1,8 +1,8 @@
-Thème : [[OpenStack]]
+Theme: [[OpenStack]]
 
 # OpenStack Terraform
 
-1. **Déclarer le provider, qui lit `clouds.yaml` : aucun secret dans le code.**
+1. **Declare the provider, which reads `clouds.yaml`: no secret in the code.**
 
    ```hcl
    terraform {
@@ -21,7 +21,7 @@ Thème : [[OpenStack]]
    }
    ```
 
-2. **Clé SSH et groupe de sécurité** :
+2. **SSH key and security group**:
 
    ```hcl
    resource "openstack_compute_keypair_v2" "this" {
@@ -44,7 +44,7 @@ Thème : [[OpenStack]]
    }
    ```
 
-3. **Instance** :
+3. **Instance**:
 
    ```hcl
    resource "openstack_compute_instance_v2" "this" {
@@ -60,7 +60,7 @@ Thème : [[OpenStack]]
    }
    ```
 
-4. **IP flottante, associée par le port réseau (provider v3)** :
+4. **Floating IP, associated through the network port (provider v3)**:
 
    ```hcl
    resource "openstack_networking_floatingip_v2" "this" {
@@ -86,7 +86,7 @@ Thème : [[OpenStack]]
    }
    ```
 
-5. **Lancer** :
+5. **Run**:
 
    ```bash
    export OS_CLOUD=<cloud>
@@ -95,7 +95,7 @@ Thème : [[OpenStack]]
    terraform apply tfplan.bin
    ```
 
-6. **Attendre SSH** : l'instance est `ACTIVE` bien avant que `sshd` réponde.
+6. **Wait for SSH**: the instance is `ACTIVE` well before `sshd` answers.
 
    ```bash
    until ssh -o ConnectTimeout=5 -o BatchMode=yes <user>@"$(terraform output -raw public_ip)" true; do sleep 5; done

@@ -1,8 +1,8 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # OpenStack
 
 - [[OpenStack CLI]]
-- [[OpenStack Commandes]]
+- [[OpenStack Commands]]
 - [[OpenStack Terraform]]
 - [[OpenStack DevStack]]

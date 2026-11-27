@@ -5,7 +5,7 @@
 .nav-folder-title[data-path="Terraform"] .nav-folder-title-content::before,
 .nav-folder-title[data-path="Podman"] .nav-folder-title-content::before,
 .nav-folder-title[data-path="OpenStack"] .nav-folder-title-content::before,
-.nav-folder-title[data-path="Sécurité"] .nav-folder-title-content::before {
+.nav-folder-title[data-path="Security"] .nav-folder-title-content::before {
   content: "";
   display: inline-block;
   width: 1em;
@@ -39,6 +39,6 @@
   background-image: url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRUQxOTQ0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTguNTc1IDkuMjloNS40MTh2NS40MmgtNS40MTh6TTAgOS4yOWg1LjQxOXY1LjQySDB6bTE4LjU3NSA3LjgyN2ExLjIwNyAxLjIwNyAwIDAgMS0xLjIwNiAxLjIwNkg2LjYyM2ExLjIwNyAxLjIwNyAwIDAgMS0xLjIwNS0xLjIwNnYtLjg1OEgwdjUuMjUyYTIuMjM2IDIuMjM2IDAgMCAwIDIuMjI5IDIuMjNoMTkuNTNBMi4yMzcgMi4yMzcgMCAwIDAgMjQgMjEuNTEyVjE2LjI2aC01LjQyNXpNMjEuNzYzLjI1OEgyLjIzM2EyLjIzNiAyLjIzNiAwIDAgMC0yLjIzIDIuMjNWNy43NGg1LjQxOXYtLjg1OGExLjIwNiAxLjIwNiAwIDAgMSAxLjIwNS0xLjIwNmgxMC43NDZhMS4yMDYgMS4yMDYgMCAwIDEgMS4yMDUgMS4yMDZ2Ljg1OEgyNFYyLjQ4N0EyLjIzNyAyLjIzNyAwIDAgMCAyMS43NjMuMjU4WiIvPjwvc3ZnPg==");
 }
 
-.nav-folder-title[data-path="Sécurité"] .nav-folder-title-content::before {
+.nav-folder-title[data-path="Security"] .nav-folder-title-content::before {
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzE2QTM0QSI+PHBhdGggZD0iTTEyIDEgMyA1djZjMCA1LjUgMy44IDEwLjcgOSAxMiA1LjItMS4zIDktNi41IDktMTJWNXoiLz48L3N2Zz4=");
 }

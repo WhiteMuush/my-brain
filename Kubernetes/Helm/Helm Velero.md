@@ -1,17 +1,17 @@
-Thème : [[Helm]]
+Theme: [[Helm]]
 
 # Helm Velero
 
-Sauvegarde des objets du cluster vers un stockage S3 (MinIO, Ceph, OpenStack Swift en mode S3...).
+Backup of the cluster objects to S3 storage (MinIO, Ceph, OpenStack Swift in S3 mode...).
 
-1. **Créer un bucket `velero` et une clé d'accès sur le stockage S3.**
+1. **Create a `velero` bucket and an access key on the S3 storage.**
 
-2. **Créer le secret des identifiants, hors du dépôt** :
+2. **Create the credentials secret, outside the repository**:
 
    ```bash
    cat > credentials-velero <<'EOF'
    [default]
-   aws_access_key_id = <clé>
+   aws_access_key_id = <key>
    aws_secret_access_key = <secret>
    EOF
    kubectl create namespace velero
@@ -19,7 +19,7 @@ Sauvegarde des objets du cluster vers un stockage S3 (MinIO, Ceph, OpenStack Swi
    rm credentials-velero
    ```
 
-3. **Écrire `helm/velero/values.yaml` (plugin AWS, qui parle à tout stockage S3)** :
+3. **Write `helm/velero/values.yaml` (AWS plugin, which talks to any S3 storage)**:
 
    ```yaml
    initContainers:
@@ -40,17 +40,17 @@ Sauvegarde des objets du cluster vers un stockage S3 (MinIO, Ceph, OpenStack Swi
          bucket: velero
          default: true
          config:
-           region: <région ou minio>
+           region: <region or minio>
            s3ForcePathStyle: "true"
-           s3Url: <url du stockage S3>
+           s3Url: <S3 storage url>
      volumeSnapshotLocation: []
-     # Sauvegarde aussi le contenu des volumes, sans snapshot du cloud
+     # Also back up the volume contents, without a cloud snapshot
      defaultVolumesToFsBackup: true
 
    deployNodeAgent: true
    ```
 
-4. **Installer** :
+4. **Install**:
 
    ```bash
    helm repo add vmware-tanzu https://vmware-tanzu.github.io/helm-charts
@@ -61,21 +61,21 @@ Sauvegarde des objets du cluster vers un stockage S3 (MinIO, Ceph, OpenStack Swi
      --values helm/velero/values.yaml --wait
    ```
 
-5. **Installer la CLI `velero`** (archive sur https://github.com/vmware-tanzu/velero/releases), puis vérifier que le stockage est joignable :
+5. **Install the `velero` CLI** (archive at https://github.com/vmware-tanzu/velero/releases), then check that the storage is reachable:
 
    ```bash
-   velero backup-location get          # Available attendu
+   velero backup-location get          # Available expected
    ```
 
-6. **Sauvegarder et restaurer** :
+6. **Back up and restore**:
 
    ```bash
-   velero backup create <nom> --include-namespaces <ns> --wait
-   velero backup describe <nom> --details
-   velero restore create --from-backup <nom> --wait
+   velero backup create <name> --include-namespaces <ns> --wait
+   velero backup describe <name> --details
+   velero restore create --from-backup <name> --wait
    ```
 
-7. **Planifier une sauvegarde quotidienne gardée 7 jours** :
+7. **Schedule a daily backup kept for 7 days**:
 
    ```yaml
    apiVersion: velero.io/v1

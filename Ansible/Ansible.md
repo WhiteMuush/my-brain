@@ -1,28 +1,28 @@
-Thème : [[My-Brain]]
+Theme: [[My-Brain]]
 
 # Ansible
 
-Le cours dans l'ordre : une note par étape, à lire de haut en bas.
+The course in order: one note per step, to read from top to bottom.
 
-Dans chaque note, lis d'abord **Le minimum**, le reste sert quand tu en as besoin.
+In each note, read **The essentials** first, the rest is there for when you need it.
 
-1. [[Ansible Bases]] : ce qu'est Ansible et l'idée d'état voulu.
+1. [[Ansible Basics]]: what Ansible is and the idea of desired state.
 
-2. [[Ansible Inventaire]] : la liste de tes serveurs.
+2. [[Ansible Inventory]]: the list of your servers.
 
-3. [[Ansible Commandes]] : les commandes du quotidien.
+3. [[Ansible Commands]]: everyday commands.
 
-4. [[Ansible Playbook]] : écrire et lancer un fichier de tâches.
+4. [[Ansible Playbook]]: write and run a task file.
 
-5. [[Ansible Variables]] : ne plus écrire les valeurs en dur.
+5. [[Ansible Variables]]: stop hard-coding values.
 
-6. [[Ansible Templates]] : des fichiers de config avec des variables.
+6. [[Ansible Templates]]: config files with variables.
 
-7. [[Ansible Rôles]] : ranger les tâches pour les réutiliser.
+7. [[Ansible Roles]]: organize tasks to reuse them.
 
-8. [[Ansible Structure projet]] : l'organisation d'un vrai projet.
+8. [[Ansible Project Structure]]: how a real project is organized.
 
-9. [[Ansible Depuis Terraform]] : configurer une VM créée par Terraform.
+9. [[Ansible From Terraform]]: configure a VM created by Terraform.
 
 > [!TIP]
-> Pour les secrets (mots de passe, tokens), voir la note Secrets Ansible Vault, dans le thème Sécurité.
+> For secrets (passwords, tokens), see the Secrets Ansible Vault note, in the Security theme.

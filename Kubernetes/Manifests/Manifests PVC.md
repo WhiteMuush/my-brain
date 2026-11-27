@@ -1,14 +1,14 @@
-Thème : [[Manifests]]
+Theme: [[Manifests]]
 
 # Manifests PVC
 
-1. **Voir les classes de stockage disponibles** :
+1. **List the available storage classes**:
 
    ```bash
    kubectl get storageclass
    ```
 
-2. **Créer le PVC** :
+2. **Create the PVC**:
 
    ```yaml
    apiVersion: v1
@@ -19,13 +19,13 @@ Thème : [[Manifests]]
    spec:
      accessModes:
        - ReadWriteOnce
-     storageClassName: <classe>
+     storageClassName: <class>
      resources:
        requests:
          storage: 10Gi
    ```
 
-3. **Le monter dans le Deployment** :
+3. **Mount it in the Deployment**:
 
    ```yaml
    spec:
@@ -42,15 +42,15 @@ Thème : [[Manifests]]
            claimName: <app>-data
    ```
 
-4. **Vérifier** :
+4. **Check**:
 
    ```bash
-   kubectl get pvc -n <ns>                  # Bound attendu
-   kubectl describe pvc <app>-data -n <ns>  # si Pending, la cause est dans les Events
+   kubectl get pvc -n <ns>                  # Bound expected
+   kubectl describe pvc <app>-data -n <ns>  # if Pending, the cause is in the Events
    kubectl exec -n <ns> deploy/<app> -- df -h /data
    ```
 
-- `ReadWriteOnce` : un seul **nœud** à la fois.
-  `ReadWriteMany` demande un stockage réseau (NFS).
-- `reclaimPolicy: Delete` par défaut : supprimer le PVC supprime les données.
-- `fsGroup` donne le volume à l'utilisateur non-root du conteneur.
+- `ReadWriteOnce`: a single **node** at a time.
+  `ReadWriteMany` needs network storage (NFS).
+- `reclaimPolicy: Delete` by default: deleting the PVC deletes the data.
+- `fsGroup` gives the volume to the container's non-root user.

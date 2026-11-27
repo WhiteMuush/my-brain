@@ -1,11 +1,11 @@
-Thème : [[Docker]]
+Theme: [[Docker]]
 
 # Docker Compose
 
-1. **Écrire `compose.yaml`** :
+1. **Write `compose.yaml`**:
 
    ```yaml
-   name: <projet>
+   name: <project>
 
    services:
      api:
@@ -57,24 +57,24 @@ Thème : [[Docker]]
      app-net:
    ```
 
-2. **Mettre les secrets dans `.env`, ajouté au `.gitignore`, et commiter un `.env.example` sans valeurs.**
+2. **Put the secrets in `.env`, added to the `.gitignore`, and commit a `.env.example` without values.**
 
-3. **Commandes** :
+3. **Commands**:
 
    ```bash
-   docker compose config                # vérifier le fichier et les variables
+   docker compose config                # check the file and the variables
    docker compose up -d --build
    docker compose ps
    docker compose logs -f api
    docker compose exec api sh
-   docker compose down                  # garde les volumes
-   docker compose down -v               # supprime aussi les volumes
+   docker compose down                  # keeps the volumes
+   docker compose down -v               # also deletes the volumes
    ```
 
    > [!CAUTION]
-   > `docker compose down -v` **efface les données** des volumes.
+   > `docker compose down -v` **erases the data** in the volumes.
 
-4. **En développement, reconstruire à chaque modification** :
+4. **In development, rebuild on every change**:
 
    ```yaml
    services:

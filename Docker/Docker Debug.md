@@ -1,144 +1,144 @@
-Thème : [[Docker]]
+Theme: [[Docker]]
 
 # Docker Debug
 
-Méthode pour trouver une panne dans un projet Compose.
+A method to find a failure in a Compose project.
 
 > [!IMPORTANT]
-> **Observer d'abord, modifier ensuite.**
+> **Observe first, change afterwards.**
 
-## La méthode
+## The method
 
-1. **Vérifier le fichier.**
+1. **Check the file.**
 
    ```bash
    docker compose config
    ```
 
-   - Détecte les erreurs de **YAML**.
-   - Détecte les erreurs d'**indentation**.
-   - Détecte les **variables manquantes**.
+   - Detects **YAML** errors.
+   - Detects **indentation** errors.
+   - Detects **missing variables**.
 
-2. **Trouver le service en panne.**
+2. **Find the failing service.**
 
    ```bash
    docker compose ps -a
    ```
 
-   - **`Restarting`** : le service plante en boucle.
-   - **`Exited (0)`** : arrêt normal.
-   - **`Exited (autre code)`** : erreur.
-   - **`-a`** : montre aussi les services arrêtés.
+   - **`Restarting`**: the service crashes in a loop.
+   - **`Exited (0)`**: normal stop.
+   - **`Exited (other code)`**: error.
+   - **`-a`**: also shows the stopped services.
 
-3. **Lire les logs du service.**
+3. **Read the service logs.**
 
    ```bash
    docker compose logs <service>
    ```
 
-   - Lire **tout**, pas seulement la fin.
-   - La cause est souvent **plus haut** que l'erreur.
+   - Read **everything**, not only the end.
+   - The cause is often **further up** than the error.
 
-4. **Regarder dans le conteneur.**
+4. **Look inside the container.**
 
    ```bash
    docker compose exec <service> sh
    ```
 
-   - **`ls -ln /chemin`** : fichiers et permissions.
-   - **`id`** : utilisateur du processus.
+   - **`ls -ln /path`**: files and permissions.
+   - **`id`**: user of the process.
 
-5. **Si le service plante, passer par un conteneur temporaire.**
-
-   ```bash
-   docker run --rm -v <projet>_<volume>:/d alpine ls -ldn /d
-   ```
-
-   - Montre le **propriétaire** des données du volume.
-
-6. **Tester la connexion entre services.**
+5. **If the service crashes, go through a temporary container.**
 
    ```bash
-   docker compose exec <service> nslookup <autre_service>
+   docker run --rm -v <project>_<volume>:/d alpine ls -ldn /d
    ```
 
-   - Un service se joint par son **nom**.
-   - Il faut utiliser son **port interne**.
+   - Shows the **owner** of the volume data.
 
-7. **Corriger une seule chose, puis retester.**
+6. **Test the connection between services.**
 
-## Pannes courantes
+   ```bash
+   docker compose exec <service> nslookup <other_service>
+   ```
 
-### Port déjà utilisé
+   - A service is reached by its **name**.
+   - You must use its **internal port**.
 
-- **Symptôme :** `port is already allocated`.
-- **Cause :** deux services publient le **même port de l'hôte**.
+7. **Fix one thing only, then test again.**
+
+## Common failures
+
+### Port already in use
+
+- **Symptom:** `port is already allocated`.
+- **Cause:** two services publish the **same host port**.
 
 > [!TIP]
-> Changer le port **de gauche** dans `ports:`.
+> Change the **left-hand** port in `ports:`.
 
-### nginx répond 403
+### nginx answers 403
 
-- **Symptôme :** `403 Forbidden`.
-- **Cause :** le fichier n'a pas le droit **`r`**, ou le dossier n'a pas le droit **`x`**.
+- **Symptom:** `403 Forbidden`.
+- **Cause:** the file lacks the **`r`** permission, or the folder lacks the **`x`** permission.
 
 > [!TIP]
-> **`chmod 755`** sur le dossier.
+> **`chmod 755`** on the folder.
 >
-> **`chmod 644`** sur le fichier.
+> **`chmod 644`** on the file.
 
-### Page par défaut au lieu de la sienne
+### Default page instead of your own
 
-- **Symptôme :** nginx affiche "Welcome to nginx".
-- **Cause :** **faute de frappe** dans le chemin cible du volume.
+- **Symptom:** nginx shows "Welcome to nginx".
+- **Cause:** a **typo** in the volume's target path.
 
 > [!WARNING]
-> Docker n'affiche **aucune erreur**.
+> Docker shows **no error**.
 
 > [!TIP]
-> Vérifier avec `docker compose exec <service> ls`.
+> Check with `docker compose exec <service> ls`.
 
-### Base qui plante sur les permissions
+### Database crashing on permissions
 
-- **Symptôme :** `wrong ownership` ou `Permission denied`.
-- **Cause :** **`user:`** forcé dans `compose.yaml`.
+- **Symptom:** `wrong ownership` or `Permission denied`.
+- **Cause:** **`user:`** forced in `compose.yaml`.
 
 > [!TIP]
-> Retirer `user:`.
+> Remove `user:`.
 >
-> L'image officielle **gère elle-même** son utilisateur.
+> The official image **manages its own** user.
 
-### Un service ne joint pas un autre
+### A service cannot reach another one
 
-- **Symptôme :** le nom du service ne répond pas.
-- **Cause :** les services sont sur des **réseaux différents**.
-
-> [!TIP]
-> Les mettre sur le **même réseau**.
-
-### Connexion refusée
-
-- **Symptôme :** l'hôte répond, mais la connexion est refusée.
-- **Cause :** **port interne modifié** (exemple : `PGPORT`).
+- **Symptom:** the service name does not answer.
+- **Cause:** the services are on **different networks**.
 
 > [!TIP]
-> Garder le **port par défaut** de l'image.
+> Put them on the **same network**.
 
-### Réseau encore utilisé au `down`
+### Connection refused
 
-- **Symptôme :** `Resource is still in use`.
-- **Cause :** **conteneur orphelin** après le renommage d'un service.
+- **Symptom:** the host answers, but the connection is refused.
+- **Cause:** **internal port changed** (example: `PGPORT`).
+
+> [!TIP]
+> Keep the image's **default port**.
+
+### Network still in use on `down`
+
+- **Symptom:** `Resource is still in use`.
+- **Cause:** **orphan container** after a service was renamed.
 
 > [!TIP]
 > `docker compose down --remove-orphans`
 
-### Variable de base ignorée
+### Database variable ignored
 
-- **Symptôme :** `POSTGRES_USER` ne change rien.
-- **Cause :** ces variables servent **seulement si le volume est vide**.
+- **Symptom:** `POSTGRES_USER` changes nothing.
+- **Cause:** these variables are used **only if the volume is empty**.
 
 > [!TIP]
 > `docker compose down -v`
 
 > [!CAUTION]
-> Cette commande **efface toutes les données**.
+> This command **erases all the data**.

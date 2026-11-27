@@ -1,19 +1,19 @@
-Thème : [[Helm]]
+Theme: [[Helm]]
 
 # Helm cert-manager
 
-1. **Voir la dernière version** :
+1. **Check the latest version**:
 
    ```bash
    helm show chart oci://quay.io/jetstack/charts/cert-manager | grep '^version'
    ```
 
-2. **Écrire `helm/cert-manager/values.yaml`** :
+2. **Write `helm/cert-manager/values.yaml`**:
 
    ```yaml
    crds:
      enabled: true
-     # Garder les CRDs et les certificats si la release est désinstallée
+     # Keep the CRDs and certificates if the release is uninstalled
      keep: true
 
    resources:
@@ -24,7 +24,7 @@ Thème : [[Helm]]
        memory: 256Mi
    ```
 
-3. **Installer** :
+3. **Install**:
 
    ```bash
    helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
@@ -33,7 +33,7 @@ Thème : [[Helm]]
      --values helm/cert-manager/values.yaml --wait
    ```
 
-4. **Créer l'émetteur Let's Encrypt** :
+4. **Create the Let's Encrypt issuer**:
 
    ```yaml
    apiVersion: cert-manager.io/v1
@@ -52,7 +52,7 @@ Thème : [[Helm]]
                ingressClassName: traefik
    ```
 
-   Pour un test sans domaine public, un émetteur auto-signé :
+   For a test without a public domain, a self-signed issuer:
 
    ```yaml
    apiVersion: cert-manager.io/v1
@@ -63,12 +63,12 @@ Thème : [[Helm]]
      selfSigned: {}
    ```
 
-5. **Demander un certificat** : ajouter `cert-manager.io/cluster-issuer: letsencrypt` sur l'Ingress.
+5. **Request a certificate**: add `cert-manager.io/cluster-issuer: letsencrypt` on the Ingress.
 
-6. **Vérifier** :
+6. **Check**:
 
    ```bash
    kubectl get clusterissuer
    kubectl get certificate -A
-   kubectl describe certificate <nom> -n <ns>
+   kubectl describe certificate <name> -n <ns>
    ```
